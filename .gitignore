@@ -1,0 +1,12 @@
+/data/
+/seat-server
+/seed-db
+/libbooking.so
+/libspaceflow.so
+/stress-client
+/node_modules/
+.DS_Store
+
+*.log
+.env*
+*.sqlite3*
