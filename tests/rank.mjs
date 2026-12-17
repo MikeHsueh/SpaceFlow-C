@@ -1,0 +1,16 @@
+import {ahp,groups,ranked} from '../web/seats.js';
+import assert from 'node:assert/strict';
+const v={x:[-2,0,2],height:1,step:0,z:[1,5],target:1};
+const seats=['A1','A2','A3','B1','B2','B3'].map((id,i)=>({id,price:i>2?1:3,status:'free',segment:id[0]+(i%3===2?'R':'L')}));
+const all=groups(seats,1,3);
+assert.equal(groups(seats,2,1).length,1);
+assert.equal(groups(seats,2,3).length,2);
+assert.equal(ranked(all,v,[1,0,0])[0][0].price,1);
+assert.equal(ranked(all,v,[0,1,0])[0][0].id,'A2');
+assert.equal(ranked(all,v,[0,0,1])[0][0].id,'A2');
+assert.equal(ranked([],v,[1,1,1]).length,0);
+const settings=ahp([3,9,3]);
+assert(settings.cr<1e-8);
+assert(Math.abs(settings.weights[0]-9/13)<1e-8);
+assert(ahp([9,1/9,9]).cr>.1);
+console.log('PASS group filters, hard limits, TOPSIS criteria, AHP ratios and consistency');
